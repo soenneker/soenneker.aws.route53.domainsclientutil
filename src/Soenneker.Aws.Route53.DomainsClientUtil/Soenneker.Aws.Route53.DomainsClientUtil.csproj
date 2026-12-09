@@ -47,6 +47,6 @@
 
     <ItemGroup>
         <PackageReference Include="AWSSDK.Route53Domains" Version="4.1.0.4" />
-        <PackageReference Include="Soenneker.Aws.BasicCredentials" Version="11.0.403" />
+        <PackageReference Include="Soenneker.Aws.BasicCredentials" Version="11.0.404" />
     </ItemGroup>
 </Project>
