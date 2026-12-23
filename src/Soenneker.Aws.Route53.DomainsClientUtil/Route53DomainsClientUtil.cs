@@ -14,17 +14,16 @@ namespace Soenneker.Aws.Route53.DomainsClientUtil;
 public sealed class Route53DomainsClientUtil : IRoute53DomainsClientUtil
 {
     private readonly AsyncSingleton<AmazonRoute53DomainsClient> _client;
-    private readonly IBasicAwsCredentialsUtil _credentialsUtil;
 
     public Route53DomainsClientUtil(IBasicAwsCredentialsUtil credentialsUtil)
     {
-        _credentialsUtil = credentialsUtil;
-        _client = new AsyncSingleton<AmazonRoute53DomainsClient>(CreateClient);
+        _client = new AsyncSingleton<AmazonRoute53DomainsClient>(credentialsUtil, CreateClient);
     }
 
-    private async ValueTask<AmazonRoute53DomainsClient> CreateClient(CancellationToken token)
+    private static async ValueTask<AmazonRoute53DomainsClient> CreateClient(object state, CancellationToken token)
     {
-        BasicAWSCredentials credentials = await _credentialsUtil.Get(token).NoSync();
+        var credentialsUtil = (IBasicAwsCredentialsUtil)state;
+        BasicAWSCredentials credentials = await credentialsUtil.Get(token).NoSync();
 
         var config = new AmazonRoute53DomainsConfig
         {
